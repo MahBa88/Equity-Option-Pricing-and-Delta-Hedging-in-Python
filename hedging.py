@@ -100,7 +100,6 @@ def delta_hedging(
         dlt    = row["delta"]
 
         # ── Interest accrual on cash balance ─────────────────────────────────
-        # Accrues before the trade on day i (matches Hull's weekly convention).
         # On i=0 cash=0 so this is a no-op, but the logic is correct for all i.
         if i > 0:
             days_passed = (date - df.index[i-1]).days
